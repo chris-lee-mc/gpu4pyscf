@@ -20,6 +20,9 @@
   - Constrained DFT with analytical nuclear gradients
   - DFT-D3 and DFT-D4 dispersion corrections (optional pyscf-dispersion package)
   - Composite 3c methods, including B97-3c, r2SCAN-3c and wB97X-3c
+  - Opt-in mixed-precision closed-shell RKS for GPUs with limited FP64
+    throughput: FP32 XC quadrature and DF exchange in early iterations,
+    FP64 convergence (experimental; `mf.mixed_precision`)
 
 
 * TDDFT
