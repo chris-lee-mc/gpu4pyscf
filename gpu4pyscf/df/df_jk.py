@@ -369,7 +369,7 @@ class _DFHF:
                 k_prec = 'fp64'
                 res = None
                 if mp_state is not None:
-                    xc_prec, k_prec, _ = mp_state.begin_call()
+                    xc_prec, k_prec, _, _ = mp_state.begin_call()
                     if xc_prec == 'fp32':
                         from gpu4pyscf.dft import mixed_precision
                         res = mixed_precision.nr_rks_fp32(
@@ -383,6 +383,7 @@ class _DFHF:
                     res = ni.nr_rks(mol, self.grids, self.xc, dm)
                 n, exc, vxc = res
                 exc_xc = exc
+                enlc = None
                 log.debug('nelec by numeric integration = %s', n)
                 if self.do_nlc():
                     if ni.libxc.is_nlc(self.xc):
@@ -391,7 +392,9 @@ class _DFHF:
                         assert ni.libxc.is_nlc(self.nlc)
                         xc = self.nlc
                     vv10_emulation_mode = getattr(self, "_vv10_emulation_mode", VV10EmulationMode.FULL_DOUBLE)
-                    n, enlc, vnlc = ni.nr_nlc_vxc(mol, self.nlcgrids, xc, dm, vv10_emulation_mode=vv10_emulation_mode)
+                    vv10_kernel = mp_state.vv10_kernel() if mp_state is not None else None
+                    n, enlc, vnlc = ni.nr_nlc_vxc(mol, self.nlcgrids, xc, dm, vv10_emulation_mode=vv10_emulation_mode,
+                                                  vv10_kernel=vv10_kernel)
                     exc += enlc
                     vxc += vnlc
                     log.debug('nelec with nlc grids = %s', n)
@@ -428,7 +431,7 @@ class _DFHF:
                     exc -= float(cupy.einsum('ij,ji->', dm, vk).real.get()) * .25
                 ecoul = float(cupy.einsum('ij,ji->', dm, vj).real.get()) * .5
                 if mp_state is not None:
-                    mp_state.end_call(exc_xc)
+                    mp_state.end_call(exc_xc, enlc)
             elif isinstance(self, ghf.GHF):
                 if hermi == 2:  # because rho = 0
                     n, exc, vxc = 0, 0, 0
