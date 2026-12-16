@@ -41,7 +41,8 @@ fi
 CHK=$(mktemp -d)
 git archive "$NEW" benchmarks/mixed_precision | tar -x -C "$CHK"
 ( cd "$CHK" && python3 benchmarks/mixed_precision/native/verify_native.py | tail -1 \
-  && python3 benchmarks/mixed_precision/verify_aggregates.py | tail -1 )
+  && python3 benchmarks/mixed_precision/verify_aggregates.py | tail -1 \
+  && python3 benchmarks/mixed_precision/relevance/verify_relevance.py | tail -1 )
 rm -rf "$CHK"
 git branch -f "$BRANCH" "$NEW"
 echo "$BRANCH -> $(git rev-parse --short "$BRANCH") (base $BASE, source $SRC); $(git ls-tree -r --name-only "$NEW" benchmarks/mixed_precision | grep -c '\.csv$') csv files"
