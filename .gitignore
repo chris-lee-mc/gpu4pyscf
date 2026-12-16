@@ -27,6 +27,7 @@ output/
 !benchmarks/mixed_precision/data/*.csv
 !benchmarks/mixed_precision/native/data/*.csv
 !benchmarks/mixed_precision/native/provenance/TIMELINE.csv
+!benchmarks/mixed_precision/relevance/*.csv
 dockerfiles/manylinux/wheelhouse
 gpu4pyscf/lib/bin
 gpu4pyscf/lib/build
