@@ -176,7 +176,11 @@ class KnownValues(unittest.TestCase):
         with mock.patch.object(numint, '_vv10nlc', wraps=numint._vv10nlc) as spy:
             ni.nr_nlc_vxc(mol_p, mf.nlcgrids, XC, dm)
         self.assertEqual(spy.call_count, 1)
-        rho, coords, weights, nlc_pars = spy.call_args[0]
+        # upstream (#1109) passes vv10_emulation_mode as a fifth positional argument
+        args = spy.call_args[0]
+        rho, coords, weights, nlc_pars = args[:4]
+        for mode in args[4:5]:
+            self.assertIs(mode, numint.VV10EmulationMode.FULL_DOUBLE)
 
         # (d) the keyword seam: None and the stock launcher are bit for bit equal
         kept = []
