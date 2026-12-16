@@ -1,5 +1,8 @@
 # GPU validation of the VV10 component
 
+> **Withdrawn 2026-12-16.** It was superseded by upstream #1109's emulated VV10, which measured
+> about 1.45× faster (`../relevance/`). This record is kept as history.
+
 **Result: PASS**, 2026-10-01, on one NVIDIA RTX PRO 6000 Blackwell Workstation Edition.
 
 - Branch commit tested: `906043fd2c7a6583ba827e6d7348a18c78ae58de` (`mixed-precision-vv10-v1.8.1`).

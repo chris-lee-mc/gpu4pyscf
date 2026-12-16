@@ -1,0 +1,677 @@
+{
+ "run_id": "49729728785-1-2f2b858e",
+ "status": "PASS",
+ "fork": "chris-lee-mc/gpu4pyscf",
+ "sha": "e299cf61396dd826e8f28e12b9f9206d18da99b0",
+ "base_sha": "c878f6370b7f6f9118cf18a933133ae17271312c",
+ "cuda_arch": "120-real",
+ "profile": "pro6000-lock-novv10",
+ "problems": [],
+ "gate_set": [
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G8"
+ ],
+ "gates_skipped_by_profile": [
+  "G7"
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 12.0",
+ "pytest_version": "pytest 9.2.0",
+ "nvcc": [
+  "Build cuda_12.8.r12.8/compiler.35583870_0"
+ ],
+ "git": {
+  "head": "e299cf61396dd826e8f28e12b9f9206d18da99b0",
+  "base": "c878f6370b7f6f9118cf18a933133ae17271312c",
+  "base_is_ancestor": true,
+  "rc": [
+   0,
+   0,
+   0
+  ]
+ },
+ "changed": [
+  [
+   "M",
+   "FEATURES"
+  ],
+  [
+   "M",
+   "gpu4pyscf/df/df_jk.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/dft/rks.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/tests/test_mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/hf.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/soscf.py"
+  ]
+ ],
+ "profile_install": [],
+ "versions_expected": {
+  "pyscf": "2.14.0",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1"
+ },
+ "versions": {
+  "pyscf": "2.14.0",
+  "cupy-cuda12x": "14.1.1",
+  "scipy": "1.15.3",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1",
+  "cutensor-cu12": "ABSENT",
+  "numpy": "2.2.6"
+ },
+ "build_tools_missing": [],
+ "build": {
+  "configure_rc": 0,
+  "build_rc": 0,
+  "jobs": 201,
+  "wall_s": 44.8,
+  "libs": [
+   "gpu4pyscf/lib/libcupy_helper.so",
+   "gpu4pyscf/lib/libgdft.so",
+   "gpu4pyscf/lib/libgecp.so",
+   "gpu4pyscf/lib/libgint.so",
+   "gpu4pyscf/lib/libgvhf.so",
+   "gpu4pyscf/lib/libgvhf_md.so",
+   "gpu4pyscf/lib/libgvhf_rys.so",
+   "gpu4pyscf/lib/libmgrid_v3.so",
+   "gpu4pyscf/lib/libpbc.so",
+   "gpu4pyscf/lib/libsem.so",
+   "gpu4pyscf/lib/libsolvent.so"
+  ]
+ },
+ "generated_copied": [
+  "gpu4pyscf/_build_config.py"
+ ],
+ "wheel_removed": {
+  "rc": 0,
+  "after": "NONE",
+  "raw": "G4PSRC_WHEEL after NONE"
+ },
+ "smoke": {
+  "base": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/base/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/base/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/base/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  },
+  "branch": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/fork/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/fork/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  }
+ },
+ "regression_files": [
+  "gpu4pyscf/df/tests/test_df_rks.py",
+  "gpu4pyscf/df/tests/test_df_jk.py",
+  "gpu4pyscf/dft/tests/test_rks.py",
+  "gpu4pyscf/scf/tests/test_scf.py",
+  "gpu4pyscf/dft/tests/test_vv10.py"
+ ],
+ "pytest": {
+  "regression_base": {
+   "rc": 1,
+   "wall_s": 150.7,
+   "counts": {
+    "passed": 53,
+    "failed": 2,
+    "skipped": 1
+   },
+   "imported_from": "/tmp/g4psrc/base/gpu4pyscf/__init__.py",
+   "failed": {
+    "gpu4pyscf__dft__tests__test_rks.KnownValues::test_d3cso_high_cost": "KeyError: 'd3cso'",
+    "gpu4pyscf__dft__tests__test_rks.KnownValues::test_dispersion_ghost_atoms": "KeyError: 'd3cso'"
+   },
+   "tail": [
+    "SUBFAILED(charge=0, version='d3cso') gpu4pyscf__dft__tests__test_rks.py::KnownValues::test_dispersion_ghost_atoms",
+    "SUBFAILED(charge=1, version='d3cso') gpu4pyscf__dft__tests__test_rks.py::KnownValues::test_dispersion_ghost_atoms",
+    "3 failed, 54 passed, 1 skipped, 1 warning, 6 subtests passed in 149.44s (0:02:29)"
+   ]
+  },
+  "regression_branch": {
+   "rc": 1,
+   "wall_s": 135.4,
+   "counts": {
+    "passed": 53,
+    "failed": 2,
+    "skipped": 1
+   },
+   "imported_from": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "failed": {
+    "gpu4pyscf__dft__tests__test_rks.KnownValues::test_d3cso_high_cost": "KeyError: 'd3cso'",
+    "gpu4pyscf__dft__tests__test_rks.KnownValues::test_dispersion_ghost_atoms": "KeyError: 'd3cso'"
+   },
+   "tail": [
+    "SUBFAILED(charge=0, version='d3cso') gpu4pyscf__dft__tests__test_rks.py::KnownValues::test_dispersion_ghost_atoms",
+    "SUBFAILED(charge=1, version='d3cso') gpu4pyscf__dft__tests__test_rks.py::KnownValues::test_dispersion_ghost_atoms",
+    "3 failed, 54 passed, 1 skipped, 1 warning, 6 subtests passed in 134.13s (0:02:14)"
+   ]
+  },
+  "new_tests": {
+   "rc": 0,
+   "wall_s": 68.3,
+   "counts": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0
+   },
+   "imported_from": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "failed": {},
+   "tail": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "37 passed, 1 warning in 67.12s (0:01:07)"
+   ]
+  }
+ },
+ "regressions": [],
+ "new_test_files": [
+  "gpu4pyscf/dft/tests/test_mixed_precision.py"
+ ],
+ "trio": {
+  "cells": [
+   {
+    "mol": "paracetamol",
+    "xc": "r2scan",
+    "e_stock": -515.381479937886,
+    "e_mixed": -515.381479937886,
+    "abs_de": 0.0,
+    "cycles_stock": 13,
+    "cycles_mixed": 13,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 9,
+    "n_k_fp32": 0,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": null,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 3.13 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=8.791e-04 < 0.001",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 5,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 2242936832,
+    "ao_cache_bytes32": 1121468416,
+    "ao_cache_mirror_released_call": 10,
+    "xc_switch_call": 10,
+    "cderi_prebuilt": false,
+    "k_switch": "K mixed precision not requested or not a hybrid",
+    "wall_stock_s": 4.425,
+    "wall_mixed_s": 2.592
+   },
+   {
+    "mol": "paracetamol",
+    "xc": "b3lyp",
+    "e_stock": -515.6676423604475,
+    "e_mixed": -515.6676423604468,
+    "abs_de": 6.821210263296962e-13,
+    "cycles_stock": 12,
+    "cycles_mixed": 12,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 10,
+    "n_k_fp32": 8,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": 9,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 3.13 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=2.524e-04 < 0.0003",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 3,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 2242936832,
+    "ao_cache_bytes32": 1121468416,
+    "ao_cache_mirror_released_call": 11,
+    "xc_switch_call": 11,
+    "cderi_prebuilt": true,
+    "k_switch": "|dE_xc|=8.238e-04 < 0.001",
+    "wall_stock_s": 1.931,
+    "wall_mixed_s": 1.123
+   },
+   {
+    "mol": "propranolol",
+    "xc": "r2scan",
+    "e_stock": -827.3346047559621,
+    "e_mixed": -827.3346047559608,
+    "abs_de": 1.3642420526593924e-12,
+    "cycles_stock": 13,
+    "cycles_mixed": 13,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 8,
+    "n_k_fp32": 0,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": null,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 8.08 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=6.574e-04 < 0.001",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 6,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 5784076288,
+    "ao_cache_bytes32": 2892038144,
+    "ao_cache_mirror_released_call": 9,
+    "xc_switch_call": 9,
+    "cderi_prebuilt": false,
+    "k_switch": "K mixed precision not requested or not a hybrid",
+    "wall_stock_s": 10.674,
+    "wall_mixed_s": 6.417
+   },
+   {
+    "mol": "propranolol",
+    "xc": "b3lyp",
+    "e_stock": -827.8170690321253,
+    "e_mixed": -827.8170690321226,
+    "abs_de": 2.7284841053187847e-12,
+    "cycles_stock": 12,
+    "cycles_mixed": 12,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 9,
+    "n_k_fp32": 8,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": 9,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 8.08 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=2.885e-04 < 0.0003",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 4,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 5784076288,
+    "ao_cache_bytes32": 2892038144,
+    "ao_cache_mirror_released_call": 10,
+    "xc_switch_call": 10,
+    "cderi_prebuilt": true,
+    "k_switch": "|dE_xc|=4.694e-04 < 0.001",
+    "wall_stock_s": 6.193,
+    "wall_mixed_s": 3.538
+   },
+   {
+    "mol": "celecoxib",
+    "xc": "r2scan",
+    "e_stock": -1668.3950499430089,
+    "e_mixed": -1668.3950499430093,
+    "abs_de": 4.547473508864641e-13,
+    "cycles_stock": 14,
+    "cycles_mixed": 14,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 9,
+    "n_k_fp32": 0,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": null,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 10.28 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=1.681e-04 < 0.001",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 6,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 7358906368,
+    "ao_cache_bytes32": 3679453184,
+    "ao_cache_mirror_released_call": 10,
+    "xc_switch_call": 10,
+    "cderi_prebuilt": false,
+    "k_switch": "K mixed precision not requested or not a hybrid",
+    "wall_stock_s": 14.917,
+    "wall_mixed_s": 8.577
+   },
+   {
+    "mol": "celecoxib",
+    "xc": "b3lyp",
+    "e_stock": -1669.0626236851167,
+    "e_mixed": -1669.0626236851122,
+    "abs_de": 4.547473508864641e-12,
+    "cycles_stock": 13,
+    "cycles_mixed": 13,
+    "converged": [
+     true,
+     true
+    ],
+    "n_xc_fp32": 11,
+    "n_k_fp32": 8,
+    "xc_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_calls": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64",
+     "fp64"
+    ],
+    "k_full_rebuild_call": 9,
+    "fp64_tail": true,
+    "forced": "",
+    "ao_cache": "built: 10.28 GiB, tier fp64+fp32",
+    "xc_switch": "|dE_xc|=7.155e-06 < 0.0003",
+    "ao_cache_tier": "fp64+fp32",
+    "xc_path": [
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp32",
+     "fp64-cached",
+     "fp64-cached",
+     "fp64-cached"
+    ],
+    "xc_fp64_cached": 3,
+    "xc_fp64_stock": 0,
+    "ao_cache_bytes64": 7358906368,
+    "ao_cache_bytes32": 3679453184,
+    "ao_cache_mirror_released_call": 12,
+    "xc_switch_call": 12,
+    "cderi_prebuilt": true,
+    "k_switch": "|dE_xc|=7.335e-04 < 0.001",
+    "wall_stock_s": 12.323,
+    "wall_mixed_s": 6.539
+   }
+  ],
+  "problems": []
+ }
+}

@@ -1,8 +1,10 @@
 # GPU validation of the master-based code branch, built from source (g4psrc)
 
-The branch proposed upstream, `chris-lee-mc/gpu4pyscf@mixed-precision-upstream`, was validated on
-upstream master with gpu4pyscf **built from source**: for sm_120 on one RTX PRO 6000 Blackwell
-Workstation Edition (r1–r6), and in r4–r6 also for sm_70 on one Tesla V100-SXM2-16GB. The protocol,
+The branch proposed upstream was validated on upstream master with gpu4pyscf **built from
+source**. That is `chris-lee-mc/gpu4pyscf@mixed-precision-upstream-novv10-on-c878f63` since r9;
+earlier it was `mixed-precision-upstream` and its `-on-<base>` heads. The cards were:
+- sm_120 on one RTX PRO 6000 Blackwell Workstation Edition, r1–r9;
+- in r4–r9, also sm_70 on one Tesla V100-SXM2-16GB. The protocol,
 gates, profiles and pre-dispatch sections are in the engine repository:
 `docs/upstream/PORT-PLAN-upstream-source-build.md`, in `chris-lee-mc/gpu-conformer-engine`.
 
@@ -30,8 +32,44 @@ The method is one build and two trees:
 | **r6 `pro6000-lock`** (`38333841493`) | **`cb1a2d78`** | **`38df3b74`** | PRO 6000; the lock (pyscf 2.14.0, cupy 14.1.1, libxc 0.8.1, no cutensor) | **PASS G1–G8**: regression 44 passed + 1 skipped on both trees, 56/56 in 123 s, \|ΔE\| ≤ 5.9e-12 Ha, cycles identical, VV10 certificate ok in all 3 wB97M-V cells |
 | **r6 `pro6000-pyscf28`** (`38336271676`) | **`cb1a2d78`** | **`38df3b74`** | PRO 6000; upstream's `requirements.txt`, then pyscf 2.8.0 and libxc 0.8.1 (cupy 13.4.1, scipy 1.15.3, cutensor 2.2.0) | **PASS G1–G8**: regression 44 passed + 1 skipped on both trees, 56/56 in 123 s, \|ΔE\| ≤ 4.1e-12 Ha, cycles identical, VV10 certificate ok ×3 |
 | **r6 `v100-ci`** (`38335226746`) | **`cb1a2d78`** | **`38df3b74`** | Tesla V100-SXM2-16GB (sm_70, `70-real`); upstream's `requirements.txt`, then libxc 0.9.0 (pyscf 2.14.0, cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G7**; G8 skipped by profile, no verdict. Regression 44 passed + 1 skipped on both trees; 56/56 new tests in 132 s |
+| r7 `pro6000-lock` (`39145384949`) | `2b277559` | `9af748a7` | PRO 6000; the lock | PASS G1–G8: regression 44 passed + 1 skipped on both trees, 56/56 in 134 s, \|ΔE\| ≤ 7.3e-12 Ha |
+| r7 `pro6000-pyscf28` (`39151512144`, attempt 2) | `2b277559` | `9af748a7` | PRO 6000; upstream's `requirements.txt`, then pyscf 2.8.0 and libxc 0.8.1 | PASS G1–G8: regression 44 passed + 1 skipped on both trees, 56/56 in 155 s, \|ΔE\| ≤ 3.2e-12 Ha |
+| r7 `v100-ci` (`39148544740`) | `2b277559` | `9af748a7` | V100 (sm_70); upstream's `requirements.txt`, then libxc 0.9.0 | PASS G1–G7: regression 44 passed + 1 skipped on both trees, 56/56 in 133 s |
+| r8 `pro6000-lock` reading 1 (`49699916822`) | `84b03bf5` | `c878f637` | PRO 6000; the lock | **FAIL G6**, 56 of 57. One test's spy unpacked four positional arguments of `_vv10nlc`, and upstream #1109 now passes five. It is a test defect; every library gate passed. The record is banked as `g4psrc_r8_pro6000-lock_reading1.json` |
+| r8 `pro6000-lock` (`49702569025`) | `e868ca78` | `c878f637` | PRO 6000; the lock | PASS G1–G8: regression 53 passed + 2 failed + 1 skipped, **identical on both trees**; 57/57 in 128 s; \|ΔE\| ≤ 6.4e-12 Ha. The two failures are upstream's d3cso tests: the lock's pyscf-dispersion predates d3cso |
+| **r9 `pro6000-lock-novv10`** (`49729728785`) | **`e299cf61`** | **`c878f637`** | PRO 6000; the lock | **PASS G1–G6 + G8** (no G7: there is no VV10 component). Regression identical on both trees, as r8; 37/37 in 68 s; trio (r2SCAN, B3LYP) \|ΔE\| ≤ 4.5e-12 Ha, cycles identical |
+| **r9 `pro6000-pyscf28-novv10`** (`49735735865`) | **`e299cf61`** | **`c878f637`** | PRO 6000; upstream's `requirements.txt`, then pyscf 2.8.0 and libxc 0.8.1 (cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G6 + G8**: regression 55 passed + 1 skipped on both trees; 37/37 in 62 s; \|ΔE\| ≤ 3.6e-12 Ha |
+| **r9 `v100-ci-novv10`** (`49739862331`) | **`e299cf61`** | **`c878f637`** | V100 (sm_70); upstream's `requirements.txt`, then libxc 0.9.0 (pyscf 2.14.0, cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G6**: regression 55 passed + 1 skipped on both trees; 37/37 in 84 s, the slowest test 11.6 s |
 
-**r6 validates the current head of the branch, `cb1a2d7817422a9136c502dab9419f4c1ead10b2`**, on
+**r9 validates the series now proposed, `e299cf61396dd826e8f28e12b9f9206d18da99b0`**, on upstream
+master `c878f6370b7f6f9118cf18a933133ae17271312c`. The branch is
+`mixed-precision-upstream-novv10-on-c878f63`, with three commits: XC + K, the AO cache, and the
+docstring + `FEATURES`. It is the r7 series rebased onto `c878f63`, without the VV10 component,
+which was withdrawn in favour of upstream #1109 (see `../relevance/`).
+
+The rebase changed these things:
+- The convergence gate moved under upstream's new `check_convergence` result.
+- The README line moved to upstream's new `FEATURES` file.
+- The docstring's A100 sentence was corrected.
+
+The changes in the harness:
+- **No G7.** There is no VV10 kernel to identify.
+- **G6** is `test_mixed_precision.py` alone, 37 tests.
+- **The trio** runs r2SCAN and B3LYP only.
+- The pod now copies upstream's CMake-generated `gpu4pyscf/_build_config.py` into the branch tree.
+  Without it the branch could not import.
+
+The other runs on this base:
+- r8 validated the four-commit series with VV10, `e868ca78`, after a test-only fix to reading 1's
+  failure.
+- The C-PCM options on top of r9's series (`42fcc013`) pass upstream's seven solvent test files,
+  117/117 on both trees, and their own 17 (`g4psrc_r9_pro6000-cpcm-novv10.json`, run
+  `49732002992`).
+
+The records are `g4psrc_r7_*.json`, `g4psrc_r8_*.json` and `g4psrc_r9_*.json`. The G10 relevance
+measurement, run `49718282156` on `e868ca78`, is in `../relevance/`.
+
+**r6 validated the then head of the branch, `cb1a2d7817422a9136c502dab9419f4c1ead10b2`**, on
 upstream master `38df3b74dc67658e79e3e442cf95f177ab00f2bf`. It is r5's four commits rebased, with no
 conflicts, onto `38df3b7`, one upstream commit past `e1020c3`: #950 ("Actual SAD guess"), which
 edits `scf/hf.py`, a file the branch also edits (the branch's hunks, in `scf()` and `_kernel`, are
@@ -75,7 +113,7 @@ not fit a 16 GB card beside another tenant.
 
 ## Gates
 
-The gate definitions are unchanged since r3; r6 changed only the harness's `BASE_SHA`. The r4 and r5
+The gate definitions are unchanged since r3, apart from what follows. r6 and r7 changed only the harness's `BASE_SHA`. r8 added upstream's `test_vv10.py` to G5. r9's `-novv10` profiles drop G7 and run the trio without wB97M-V, as described above. The r4 and r5
 values per profile are in the runs table above and in the `g4psrc_r4_*.json` and `g4psrc_r5_*.json`
 records.
 

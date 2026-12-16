@@ -13,6 +13,32 @@ user runs it, on the RTX PRO 6000 (Workstation and Server), L40S, H100, A100 and
 1g.24gb instances, under pre-registered protocols. Its claims are in
 [`native/CLAIMS.md`](native/CLAIMS.md), and `python native/verify_native.py` reproduces them.
 
+## Status on upstream master `c878f63` (2026-12-16)
+
+- **What is proposed now.**
+  - Three commits on `c878f63`: XC + K, the opt-in FP64 AO cache, and the docstring + `FEATURES`
+    line.
+  - Fork branch `mixed-precision-upstream-novv10-on-c878f63` @ `e299cf6`.
+  - The series no longer touches `dft/numint.py`.
+- **The VV10 component is withdrawn.**
+  - Upstream #1109 added its own emulated VV10 (`VV10EmulationMode.FFLOAT_CONSERVATIVE`).
+  - In a pre-registered comparison on one RTX PRO 6000, upstream's mode was 3.81× faster than stock
+    FP64 VV10 and ours 2.63×, so upstream's is about 1.45× faster than ours.
+  - The pre-registered rule therefore read WITHDRAW. See [`relevance/`](relevance/README.md).
+  - The wB97M-V / VV10 material below (the `## VV10` section, `data/vv10_wb97mv_pro6000.csv`, the
+    wB97M-V rows of `native/`, and `validation/VALIDATION-vv10.md`) is kept as the record of that
+    component. It is **not** part of the proposal.
+- **XC + K still pays on the new base.** The same comparison measured stock wall ÷ mixed wall of
+  1.72 for r2SCAN and 1.76 for B3LYP (geomeans over three molecules; `relevance/`). The campaign
+  configuration on the v1.8.1 port measured 1.66 and 1.78 (`native/`).
+- **Validated on `c878f63`** (built from source, base against branch):
+  - RTX PRO 6000 (sm_120);
+  - V100 (sm_70) with upstream's CI pins;
+  - pyscf 2.8.
+  - All PASS. See `validation/VALIDATION-g4psrc.md`, runs r8–r9.
+- The sections below describe the code as it stood when the numbers in `data/` and `native/` were
+  taken. Where they mention `vv10=True`, read them as history.
+
 ## Using the mode
 
 ```python
@@ -50,7 +76,8 @@ print(mf.mixed_precision_record)   # the precision of each iteration, and why it
     the potential-matrix accumulator stay FP64.
   - K, for global hybrids with density fitting only: the two exchange contractions. J and the K
     accumulator stay FP64.
-- **Accuracy contract.** Each component switches one way, FP32 → FP64 (→ df64 for VV10, below).
+- **Accuracy contract.** Each component switches one way, FP32 → FP64 (the withdrawn VV10
+  component switched FP32 → df64, below).
   The switch comes from an energy-change threshold, a stall detector or an iteration cap. The SCF
   cannot report convergence until two consecutive iterations were built without FP32-phase
   arithmetic; if the convergence tests pass earlier, the switch is forced and the SCF continues.
@@ -59,16 +86,14 @@ print(mf.mixed_precision_record)   # the precision of each iteration, and why it
   - multi-GPU (every component);
   - the second-order solver, `mf.newton()`, with a policy set (every component; it bypasses the
     SCF loop the policy hooks);
-  - with `xc=True` or `k=True`: range-separated functionals, and NLC functionals (use
-    `vv10=True` alone for those);
+  - range-separated functionals and NLC functionals. In the proposed series, wB97M-V and other
+    NLC functionals are refused outright: use upstream's `_vv10_emulation_mode` for VV10;
   - `k=True` without density fitting, or on a functional without exact exchange (there is no K
     to treat; it used to pass silently);
-  - with `vv10=True`: a functional with no NLC term, more than one VV10 term, or VV10
-    coefficients outside b > 0 / finite, or a custom `NumInt` whose `nr_nlc_vxc` does not
-    accept the `vv10_kernel` keyword.
-
-  A VV10 kernel that does not build or fails its forced probe raises `RuntimeError` at the start
-  of the SCF.
+  - (withdrawn component only) with `vv10=True`: a functional with no NLC term, more than one
+    VV10 term, or VV10 coefficients outside b > 0 / finite, or a custom `NumInt` whose
+    `nr_nlc_vxc` does not accept the `vv10_kernel` keyword. A VV10 kernel that did not build or
+    failed its forced probe raised `RuntimeError` at the start of the SCF.
 - **Memory.** The AO cache is capped at a fraction of free GPU memory (`ao_cache_mem_fraction`,
   default 0.7). If it does not fit, XC stays FP64 for that SCF and K is held at FP64 with it (with
   `xc` and `k` both on, K is never FP32 on an iteration where XC is FP64), and the record says why.
@@ -84,9 +109,13 @@ print(mf.mixed_precision_record)   # the precision of each iteration, and why it
     listed in [`native/CLAIMS.md`](native/CLAIMS.md), which differ from the library defaults.
 - **Not covered.** Gradients and Hessians are unchanged: they run stock, in FP64.
 
-## VV10
+## VV10 (withdrawn 2026-12-16)
 
-`MixedPrecision(vv10=True)` treats the VV10 nonlocal-correlation pair sum of `numint._vv10nlc`
+**Not part of the proposal.** It was superseded by upstream #1109's emulated VV10, which measured
+about 1.45× faster ([`relevance/`](relevance/README.md)). This section records what the component
+was and what it measured.
+
+`MixedPrecision(vv10=True)` treated the VV10 nonlocal-correlation pair sum of `numint._vv10nlc`
 (the O(N²) U/W/E kernel over the masked nlc grid). It is a separate component, for functionals
 with exactly one VV10 term such as wB97M-V, and runs **alone**: `xc=True` / `k=True` still refuse
 NLC functionals. Range-separated functionals and the non-DF path are allowed for it.
@@ -154,6 +183,7 @@ wB97M-V / def2-mTZVPP, DF, nlcgrids at the library default). Whole-SCF e2e is th
 | `geometries/*.xyz` + `SHA256SUMS` | The 24 fixed input geometries (RDKit ETKDGv3 + MMFF, conformer 0; the recipe is in each file's comment line). |
 | `requirements.lock`, `ENVIRONMENT.md` | The exact Python pins, CUDA, driver, card, and numerical settings. |
 | `validation/` | GPU validation of this branch's implementation (correctness gate). |
+| `relevance/` | The pre-registered comparison on `c878f63`: our XC + K against stock, and our VV10 component against upstream #1109. It has the protocol, per-run data, the harness snapshot and `verify_relevance.py`. |
 | `stock_baseline.py` | Standalone script, no dependencies beyond GPU4PySCF, that runs the exact **stock** calculation every ratio is measured against. Use it to check the reference side on your own card. |
 
 ## Reading the numbers
@@ -194,7 +224,7 @@ The numbers in `data/` were measured with an **external prototype** built on ins
 not with the code on this branch. The branch is a native port of the same scheme
 (`gpu4pyscf/dft/mixed_precision.py` and `gpu4pyscf/dft/vv10_mixed.py`, with hooks in `dft/rks.py`,
 `df/df_jk.py`, `dft/numint.py` and `scf/hf.py`). The VV10 kernel sources are byte-identical to the
-prototype's.
+prototype's. The series proposed on `c878f63` drops `vv10_mixed.py` and the `numint` hooks.
 Its own GPU validation is in `validation/`, as a correctness gate. The port's speed is measured
 in [`native/`](native/README.md): 47 pods with the fork's own code. Most of those runs used an
 unpruned grid, the FP64 AO cache and B3LYP `xc_switch_tol=3e-4`, not the library defaults; the

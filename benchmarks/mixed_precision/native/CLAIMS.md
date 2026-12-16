@@ -1,5 +1,10 @@
 # What the RFC may claim from the native-port campaign
 
+> **2026-12-16: the VV10 component is withdrawn** in favour of upstream #1109, which measured
+> about 1.45× faster (`../relevance/`). The wB97M-V claims below stay as the record of the
+> component. They are not claims of the proposal, which is now XC + K plus the AO cache on
+> upstream `c878f63`.
+
 Every number below is recomputed from `data/` by `python verify_native.py` (stdlib only; exit 0
 means every check reproduced). The `[N…]` tags are its check groups. The protocols are in
 `prereg/`, and the pods are listed in `SOURCES.md`. Before quoting anything, read **What can and
