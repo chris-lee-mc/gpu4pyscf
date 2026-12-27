@@ -13,8 +13,8 @@
 # limitations under the License.
 
 '''
-Opt-in mixed-precision SCF for closed-shell RKS on GPUs with limited FP64
-throughput.
+Mixed-precision SCF for closed-shell RKS on GPUs with limited FP64
+throughput, under the global ``gpu4pyscf.__config__.mixed_precision`` switch.
 
 Early SCF iterations evaluate selected large contractions in FP32; the SCF
 then returns to FP64 before convergence can be accepted.
@@ -53,11 +53,26 @@ the FP32 phase. The non-DF rks.get_veff builds J incrementally; there the
 first FP64 build after an FP32 phase is a full rebuild. K itself is only
 FP32 with density fitting.
 
+How it is enabled:
+
+* The global switch. ``gpu4pyscf.__config__.mixed_precision = True`` (copied
+  onto every NumInt as ``ni.mixed_precision``; set ``mf._numint.mixed_precision``
+  to control one SCF object) lets supported kernels combine single and double
+  precision. For an SCF this mode supports, it applies the default policy:
+  ``MixedPrecision(xc=True, k=<global hybrid with density fitting>)`` at the
+  default thresholds, without the AO cache. Wherever the mode does not apply
+  (see below) the SCF runs in FP64, as it would with the switch off; other
+  kernels behind the switch (the emulated VV10 kernel) are unaffected. The
+  reason is logged at info level.
+* An explicit policy. ``mf.mixed_precision_policy = MixedPrecision(...)`` sets
+  the components, thresholds and the AO cache for one SCF object, whatever
+  the switch says. An explicit policy that cannot be honoured raises
+  NotImplementedError when the SCF starts; it never falls back silently.
+
 Supported: single GPU, closed-shell RKS, no NLC, no range-separated
 functionals, the default SCF driver (the second-order solver, mf.newton(), is
-refused). K additionally requires a global hybrid and density fitting.
-Anything else raises NotImplementedError when the SCF starts; nothing falls
-back silently.
+refused with an explicit policy, and runs FP64 under the switch). K
+additionally requires a global hybrid and density fitting.
 
 This is an opt-in performance mode for GPUs whose FP64 throughput is a small
 fraction of FP32. Do not enable it on FP64-strong GPUs: B3LYP ranged from
@@ -68,10 +83,16 @@ detects the device.
 
 Usage::
 
+    from gpu4pyscf import __config__
+    __config__.mixed_precision = True      # before the SCF object is built
     mf = gpu4pyscf.dft.RKS(mol, xc='b3lyp').density_fit()
-    mf.mixed_precision = MixedPrecision(xc=True, k=True)
     mf.kernel()
     mf.mixed_precision_record   # which iterations ran in which precision
+
+    # or, per SCF object, with explicit settings:
+    mf.mixed_precision_policy = MixedPrecision(xc=True, k=True,
+                                               xc_switch_tol=3e-4,
+                                               ao_cache_fp64=True)
 '''
 
 import contextlib
@@ -180,36 +201,61 @@ class PhaseController:
         self.switch_reason = reason
 
 
-def check_supported(mf, policy):
-    '''Raise NotImplementedError for a configuration the mode does not support.
+def unsupported_reason(mf, policy):
+    '''Why the mode cannot run this SCF with this policy, or None.
 
-    The second-order solver is refused separately, by the SOSCF kernel
+    The second-order solver is handled separately, by the SOSCF kernel
     (gpu4pyscf.scf.soscf), which does not run through hf.scf.'''
     from gpu4pyscf.dft import rks
     from gpu4pyscf.__config__ import num_devices
-    if not isinstance(policy, MixedPrecision):
-        raise TypeError(f'mixed_precision must be a MixedPrecision instance, '
-                        f'not {type(policy).__name__}')
     if not isinstance(mf, rks.RKS):
-        raise NotImplementedError(
-            f'mixed_precision supports closed-shell RKS only, not {type(mf).__name__}')
+        return f'mixed_precision supports closed-shell RKS only, not {type(mf).__name__}'
     if mf.mol.spin != 0:
-        raise NotImplementedError('mixed_precision supports closed-shell (spin=0) only')
+        return 'mixed_precision supports closed-shell (spin=0) only'
     if num_devices > 1:
-        raise NotImplementedError('mixed_precision supports a single GPU only')
+        return 'mixed_precision supports a single GPU only'
     if mf.do_nlc():
-        raise NotImplementedError('mixed_precision does not support NLC functionals')
+        return 'mixed_precision does not support NLC functionals'
     ni = mf._numint
     omega, alpha, hyb = ni.rsh_and_hybrid_coeff(mf.xc, spin=mf.mol.spin)
     if omega != 0 or getattr(mf, 'omega', 0):
-        raise NotImplementedError(
-            'mixed_precision does not support range-separated functionals')
+        return 'mixed_precision does not support range-separated functionals'
     if policy.k and not ni.libxc.is_hybrid_xc(mf.xc):
-        raise NotImplementedError(
-            'mixed_precision k=True needs a hybrid functional; '
-            f'{mf.xc} has no exact exchange')
+        return ('mixed_precision k=True needs a hybrid functional; '
+                f'{mf.xc} has no exact exchange')
     if policy.k and hyb != 0 and getattr(mf, 'with_df', None) is None:
-        raise NotImplementedError('mixed_precision K requires density fitting')
+        return 'mixed_precision K requires density fitting'
+    return None
+
+
+def check_supported(mf, policy):
+    '''Raise for an explicit policy the mode cannot honour.'''
+    if not isinstance(policy, MixedPrecision):
+        raise TypeError(f'mixed_precision_policy must be a MixedPrecision instance, '
+                        f'not {type(policy).__name__}')
+    why = unsupported_reason(mf, policy)
+    if why is not None:
+        raise NotImplementedError(why)
+
+
+def switch_on(mf):
+    '''True if the global mixed-precision switch is on for this SCF object
+    (gpu4pyscf.__config__.mixed_precision, as copied onto mf._numint).'''
+    return getattr(getattr(mf, '_numint', None), 'mixed_precision', False) is True
+
+
+def default_policy(mf):
+    '''(policy, None) for the policy the global switch applies to this SCF,
+    or (None, reason) where the mode does not apply. Never raises.'''
+    # xc alone first: that check rejects every SCF type but closed-shell RKS
+    # before anything RKS-specific is read
+    why = unsupported_reason(mf, MixedPrecision(xc=True))
+    if why is not None:
+        return None, why
+    k = (bool(mf._numint.libxc.is_hybrid_xc(mf.xc))
+         and getattr(mf, 'with_df', None) is not None)
+    # k is on only for a hybrid with density fitting, so it adds no refusal
+    return MixedPrecision(xc=True, k=k), None
 
 
 class _SCFState:
@@ -239,6 +285,7 @@ class _SCFState:
         self.k_rebuilt = False
         self.clean_streak = 0
         self.forced = ''
+        self.implicit = False
         self.record = {'policy': repr(policy), 'xc': [], 'k': [],
                        'k_full_rebuild_call': None, 'ao_cache': '', 'forced': '',
                        'xc_path': []}
@@ -364,13 +411,32 @@ class _SCFState:
         mf.mixed_precision_record = rec
 
 
+def requested(mf):
+    '''Cheap test, for hf.scf: an explicit policy is set or the switch is on.'''
+    return getattr(mf, 'mixed_precision_policy', None) is not None or switch_on(mf)
+
+
 def begin(mf):
-    '''Create the per-SCF state if mf.mixed_precision is set; None otherwise.'''
-    policy = getattr(mf, 'mixed_precision', None)
-    if policy is None:
+    '''Create the per-SCF state, or return None. An explicit policy
+    (mf.mixed_precision_policy) is checked and refused if unsupported; under
+    the global switch alone, an SCF the mode does not apply to runs FP64.'''
+    policy = getattr(mf, 'mixed_precision_policy', None)
+    implicit = False
+    if policy is not None:
+        check_supported(mf, policy)
+    elif switch_on(mf):
+        policy, why = default_policy(mf)
+        if policy is None:
+            logger.info(mf, 'mixed_precision: switch on, this SCF stays FP64: %s', why)
+            if hasattr(type(mf), 'mixed_precision_record'):
+                mf.mixed_precision_record = None
+            return None
+        implicit = True
+    else:
         return None
-    check_supported(mf, policy)
     state = _SCFState(mf, policy)
+    state.implicit = implicit
+    state.record['implicit'] = implicit
     if policy.ao_cache_fp64:
         state.cderi_prebuilt = _prebuild_cderi(mf)
     mf._mixed_precision_state = state

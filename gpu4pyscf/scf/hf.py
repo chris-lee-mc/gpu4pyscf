@@ -337,11 +337,14 @@ def _kernel(mf, conv_tol=1e-10, conv_tol_grad=None,
 
         if scf_conv:
             mp_state = getattr(mf, '_mixed_precision_state', None)
-            if mp_state is not None and not mp_state.fp64_tail():
+            if (mp_state is not None and not mp_state.fp64_tail()
+                    and not (mp_state.call == 0 and mp_state.implicit)):
+                # (under the global switch alone, a get_veff path that never
+                # reported ran entirely in FP64: accept it)
                 if mp_state.call == 0:
                     raise RuntimeError(
                         'mixed_precision: this get_veff path does not report to '
-                        'the mixed-precision policy; unset mf.mixed_precision')
+                        'the mixed-precision policy; unset mf.mixed_precision_policy')
                 # Mixed precision: convergence is accepted only after two
                 # consecutive iterations built entirely in FP64.
                 mp_state.force_fp64('convergence tests met before an FP64 tail')
@@ -424,7 +427,9 @@ def scf(mf, dm0=None, **kwargs):
         dm0 = mf.make_rdm1()
 
     mp_state = None
-    if getattr(mf, 'mixed_precision', None) is not None:
+    if (getattr(mf, 'mixed_precision_policy', None) is not None
+            or getattr(getattr(mf, '_numint', None), 'mixed_precision', False) is True):
+        # an explicit policy, or the global __config__.mixed_precision switch
         from gpu4pyscf.dft import mixed_precision
         mp_state = mixed_precision.begin(mf)
     try:

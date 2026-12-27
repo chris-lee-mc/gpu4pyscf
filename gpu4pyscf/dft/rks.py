@@ -94,7 +94,7 @@ def get_veff(ks, mol=None, dm=None, dm_last=None, vhf_last=None, hermi=1):
     ni = ks._numint
     exx = enlc = 0
     # Opt-in mixed precision (gpu4pyscf.dft.mixed_precision): None unless an
-    # SCF with mf.mixed_precision set is running.
+    # SCF with mf.mixed_precision_policy set is running.
     mp_state = getattr(ks, '_mixed_precision_state', None)
     k_prec = 'fp64'
     full_rebuild = False
@@ -216,14 +216,16 @@ def energy_elec(ks, dm=None, h1e=None, vhf=None):
 # which relies on pyscf.scf.dispersion.parse_dft. It does NOT use gpu4pyscf.scf.dispersion.parse_dft.
 class KohnShamDFT(rks.KohnShamDFT):
 
-    _keys = {'cphf_grids', 'mixed_precision', 'mixed_precision_record',
+    _keys = {'cphf_grids', 'mixed_precision_policy', 'mixed_precision_record',
              *rks.KohnShamDFT._keys}
 
-    # Opt-in mixed-precision SCF: a gpu4pyscf.dft.mixed_precision.MixedPrecision
-    # instance, or None (default, plain FP64).
-    mixed_precision = None
-    # Set by kernel() when mixed_precision is set: which iterations ran in
-    # which precision. None until then.
+    # Mixed-precision SCF (gpu4pyscf.dft.mixed_precision). None (default):
+    # follow the global switch, gpu4pyscf.__config__.mixed_precision, as copied
+    # onto self._numint. A MixedPrecision instance: that policy, whatever the
+    # switch says.
+    mixed_precision_policy = None
+    # Set by kernel() when mixed precision ran: which iterations ran in which
+    # precision. None until then, and when it did not run.
     mixed_precision_record = None
 
     def to_rhf(self):

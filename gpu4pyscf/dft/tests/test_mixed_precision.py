@@ -22,6 +22,7 @@ from gpu4pyscf.dft import rks, uks
 from gpu4pyscf.dft import mixed_precision as mp
 from gpu4pyscf.dft.mixed_precision import MixedPrecision
 from gpu4pyscf.lib.multi_gpu import num_devices
+from gpu4pyscf import __config__ as g4config
 
 water = '''
 O       0.0000000000    -0.0000000000     0.1174000000
@@ -82,7 +83,7 @@ def make_mf(mol, xc, policy=None, df=True):
     mf.conv_tol = 1e-10
     if df:
         mf = mf.density_fit(auxbasis='def2-universal-jkfit')
-    mf.mixed_precision = policy
+    mf.mixed_precision_policy = policy
     return mf
 
 
@@ -97,7 +98,7 @@ def run(mol, xc, policy=None, df=True):
 class KnownValues(unittest.TestCase):
     # -- the default path is untouched ------------------------------------------
     def test_default_is_none(self):
-        self.assertIsNone(rks.RKS(mol_w, xc='b3lyp').mixed_precision)
+        self.assertIsNone(rks.RKS(mol_w, xc='b3lyp').mixed_precision_policy)
 
     def test_default_record_is_none(self):
         # readable before the first kernel(), with and without density fitting
@@ -206,13 +207,13 @@ class KnownValues(unittest.TestCase):
     # -- refusals ----------------------------------------------------------------
     def test_refuses_uks(self):
         mf = uks.UKS(mol_o, xc='pbe')
-        mf.mixed_precision = MixedPrecision(xc=True)
+        mf.mixed_precision_policy = MixedPrecision(xc=True)
         with self.assertRaises(NotImplementedError):
             mf.kernel()
 
     def test_refuses_open_shell_rks(self):
         mf = rks.RKS(mol_o, xc='pbe')
-        mf.mixed_precision = MixedPrecision(xc=True)
+        mf.mixed_precision_policy = MixedPrecision(xc=True)
         with self.assertRaises(NotImplementedError):
             mf.kernel()
 
@@ -259,7 +260,7 @@ class KnownValues(unittest.TestCase):
         self.assertTrue(mf0.converged)
         # a policy set on the base object and unset on the newton object
         mf1 = make_mf(mol_w, 'pbe', MixedPrecision(xc=True)).newton()
-        mf1.mixed_precision = None
+        mf1.mixed_precision_policy = None
         e1 = mf1.kernel()
         self.assertTrue(mf1.converged)
         self.assertAlmostEqual(e1, e0, delta=SAME)
@@ -322,8 +323,8 @@ class KnownValues(unittest.TestCase):
             dm = mf.make_rdm1()
             ni = mf._numint
             n0, e0, v0 = ni.nr_rks(mol_p, mf.grids, xc, dm)
-            mf.mixed_precision = MixedPrecision(xc=True)
-            state = mp._SCFState(mf, mf.mixed_precision)
+            mf.mixed_precision_policy = MixedPrecision(xc=True)
+            state = mp._SCFState(mf, mf.mixed_precision_policy)
             # tagged density (the SCF iterations) and plain density (the guess)
             for d in (dm, cupy.asarray(dm.get())):     # .get(): drops the tags
                 n1, e1, v1 = mp.nr_rks_fp32(state, ni, mol_p, mf.grids, xc, d)
@@ -352,6 +353,151 @@ class KnownValues(unittest.TestCase):
             self.assertGreater(err, 0)
 
 
+def switch(on=True):
+    '''The global switch, gpu4pyscf.__config__.mixed_precision. NumInt copies
+    it at construction, so SCF objects must be built inside the context.'''
+    return pyscf.lib.temporary_env(g4config, mixed_precision=on)
+
+
+@unittest.skipIf(num_devices > 1, 'mixed_precision supports a single GPU only')
+class GlobalSwitch(unittest.TestCase):
+    '''gpu4pyscf.__config__.mixed_precision as the switch for this mode.'''
+    def test_off_by_default(self):
+        self.assertFalse(g4config.mixed_precision)
+        mf = make_mf(mol_w, 'b3lyp')
+        self.assertFalse(mf._numint.mixed_precision)
+        self.assertFalse(mp.requested(mf))
+
+    def test_switch_applies_default_policy_xc_k(self):
+        mf0, e0 = run(mol_p, 'b3lyp')
+        with switch():
+            mf1 = make_mf(mol_p, 'b3lyp')
+            self.assertTrue(mp.requested(mf1))
+            e1 = mf1.kernel()
+        self.assertTrue(mf1.converged)
+        self.assertAlmostEqual(e1, e0, delta=ETOL)
+        self.assertLessEqual(abs(mf1.cycles - mf0.cycles), 1)
+        rec = mf1.mixed_precision_record
+        self.assertTrue(rec['implicit'])
+        self.assertEqual(rec['policy'], repr(MixedPrecision(xc=True, k=True)))
+        self.assertIn('fp32', rec['xc'])
+        self.assertIn('fp32', rec['k'])
+        self.assertTrue(rec['fp64_tail'])
+        self.assertNotIn('fp64', str(rec['ao_cache_tier']))   # no FP64 cache by default
+        self.assertIsNone(mf1.mixed_precision_policy)   # nothing was written back
+
+    def test_switch_without_density_fitting_has_no_k(self):
+        _, e0 = run(mol_w, 'b3lyp', df=False)
+        with switch():
+            mf1, e1 = run(mol_w, 'b3lyp', df=False)
+        self.assertAlmostEqual(e1, e0, delta=ETOL)
+        rec = mf1.mixed_precision_record
+        self.assertEqual(rec['policy'], repr(MixedPrecision(xc=True, k=False)))
+        self.assertIn('fp32', rec['xc'])
+        self.assertTrue(all(p == 'fp64' for p in rec['k']))
+
+    def test_switch_leaves_unsupported_scf_in_fp64(self):
+        # under the switch alone nothing is refused: these run as stock
+        cases = (lambda: uks.UKS(mol_o, xc='pbe'),
+                 lambda: make_mf(mol_w, 'wb97x'))
+        for build in cases:
+            mf0 = build()
+            e0 = mf0.kernel()
+            with switch():
+                mf1 = build()
+            e1 = mf1.kernel()
+            self.assertTrue(mf1._numint.mixed_precision)
+            self.assertTrue(mf1.converged)
+            self.assertAlmostEqual(e1, e0, delta=SAME)
+            self.assertEqual(mf1.cycles, mf0.cycles)
+            self.assertIsNone(getattr(mf1, 'mixed_precision_record', None))
+            self.assertIsNone(getattr(mf1, '_mixed_precision_state', None))
+
+    def test_switch_leaves_nlc_to_upstreams_vv10(self):
+        with switch():
+            mf = make_mf(mol_w, 'wb97m-v')
+        policy, why = mp.default_policy(mf)
+        self.assertIsNone(policy)
+        self.assertIn('NLC', why)
+        self.assertTrue(mf._numint.mixed_precision)   # the VV10 kernel still sees it
+
+    def test_switch_skips_multi_gpu(self):
+        with switch():
+            mf = make_mf(mol_w, 'b3lyp')
+        with mock.patch('gpu4pyscf.__config__.num_devices', 2):
+            policy, why = mp.default_policy(mf)
+        self.assertIsNone(policy)
+        self.assertIn('single GPU', why)
+
+    def test_explicit_policy_overrides_switch(self):
+        with switch():
+            mf, _ = run(mol_w, 'b3lyp', MixedPrecision(xc=True))
+        rec = mf.mixed_precision_record
+        self.assertFalse(rec['implicit'])
+        self.assertEqual(rec['policy'], repr(MixedPrecision(xc=True)))
+        self.assertTrue(all(p == 'fp64' for p in rec['k']))
+
+    def test_explicit_policy_still_refused_under_switch(self):
+        with switch():
+            mf = uks.UKS(mol_o, xc='pbe')
+        mf.mixed_precision_policy = MixedPrecision(xc=True)
+        with self.assertRaises(NotImplementedError):
+            mf.kernel()
+
+    def test_per_object_opt_out(self):
+        _, e0 = run(mol_w, 'b3lyp')
+        with switch():
+            mf = make_mf(mol_w, 'b3lyp')
+        mf._numint.mixed_precision = False
+        e1 = mf.kernel()
+        self.assertAlmostEqual(e1, e0, delta=SAME)
+        self.assertIsNone(mf.mixed_precision_record)
+
+    def test_newton_under_switch_runs_fp64(self):
+        _, e0 = run(mol_w, 'pbe')
+        with switch():
+            mf = make_mf(mol_w, 'pbe').newton()
+        e1 = mf.kernel()
+        self.assertTrue(mf.converged)
+        self.assertAlmostEqual(e1, e0, delta=ETOL)
+        self.assertIsNone(mf.mixed_precision_record)
+
+    def test_record_cleared_when_switch_skips(self):
+        with switch():
+            mf, _ = run(mol_w, 'pbe')
+        self.assertIsNotNone(mf.mixed_precision_record)
+        mf.xc = 'wb97x'     # now range separated: the switch does not apply
+        mf.kernel()
+        self.assertIsNone(mf.mixed_precision_record)
+
+    def _hide_state(self, mf):
+        # a get_veff path that never reports to the policy
+        orig = mf.get_veff
+
+        def no_report(*args, **kwargs):
+            st = mf._mixed_precision_state
+            mf._mixed_precision_state = None
+            try:
+                return orig(*args, **kwargs)
+            finally:
+                mf._mixed_precision_state = st
+        mf.get_veff = no_report
+
+    def test_unreported_path_is_fp64_under_switch_but_refused_when_explicit(self):
+        _, e0 = run(mol_w, 'pbe', df=False)
+        with switch():
+            mf = make_mf(mol_w, 'pbe', df=False)
+        self._hide_state(mf)
+        e1 = mf.kernel()
+        self.assertTrue(mf.converged)
+        self.assertAlmostEqual(e1, e0, delta=SAME)
+        self.assertEqual(mf.mixed_precision_record['xc'], [])
+        mf2 = make_mf(mol_w, 'pbe', MixedPrecision(xc=True), df=False)
+        self._hide_state(mf2)
+        with self.assertRaisesRegex(RuntimeError, 'does not report'):
+            mf2.kernel()
+
+
 class MultiGPU(unittest.TestCase):
     # Runs on any host: the device count is patched, so the refusal is
     # exercised on single-GPU CI as well as on a multi-GPU runner.
@@ -369,8 +515,8 @@ class AOCache(unittest.TestCase):
     def _stock_and_state(self, mol, xc, policy=None):
         mf, _ = run(mol, xc)
         dm = mf.make_rdm1()
-        mf.mixed_precision = policy or MixedPrecision(xc=True, ao_cache_fp64=True)
-        return mf, dm, mf._numint, mp._SCFState(mf, mf.mixed_precision)
+        mf.mixed_precision_policy = policy or MixedPrecision(xc=True, ao_cache_fp64=True)
+        return mf, dm, mf._numint, mp._SCFState(mf, mf.mixed_precision_policy)
 
     @staticmethod
     def _same_bits(a, b):
