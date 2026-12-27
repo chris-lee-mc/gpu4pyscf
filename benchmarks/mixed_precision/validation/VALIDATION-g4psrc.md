@@ -40,8 +40,23 @@ The method is one build and two trees:
 | **r9 `pro6000-lock-novv10`** (`49729728785`) | **`e299cf61`** | **`c878f637`** | PRO 6000; the lock | **PASS G1–G6 + G8** (no G7: there is no VV10 component). Regression identical on both trees, as r8; 37/37 in 68 s; trio (r2SCAN, B3LYP) \|ΔE\| ≤ 4.5e-12 Ha, cycles identical |
 | **r9 `pro6000-pyscf28-novv10`** (`49735735865`) | **`e299cf61`** | **`c878f637`** | PRO 6000; upstream's `requirements.txt`, then pyscf 2.8.0 and libxc 0.8.1 (cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G6 + G8**: regression 55 passed + 1 skipped on both trees; 37/37 in 62 s; \|ΔE\| ≤ 3.6e-12 Ha |
 | **r9 `v100-ci-novv10`** (`49739862331`) | **`e299cf61`** | **`c878f637`** | V100 (sm_70); upstream's `requirements.txt`, then libxc 0.9.0 (pyscf 2.14.0, cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G6**: regression 55 passed + 1 skipped on both trees; 37/37 in 84 s, the slowest test 11.6 s |
+| **r10 `pro6000-lock-novv10`** (`52043577589`) | **`96b7c21c`** | **`b104d7d3`** | PRO 6000; the lock | **PASS G1–G6 + G8**: regression 56 passed + 2 failed + 1 skipped, **identical on both trees** (the same two upstream d3cso tests); 37/37 in 60 s; trio \|ΔE\| ≤ 7.7e-12 Ha, cycles identical |
+| **r10 `pro6000-pyscf28-novv10`** (`52047092792`) | **`96b7c21c`** | **`b104d7d3`** | PRO 6000; upstream's `requirements.txt`, then pyscf 2.8.0 and libxc 0.8.1 | **PASS G1–G6 + G8**: regression 58 passed + 1 skipped on both trees; 37/37 in 62 s; \|ΔE\| ≤ 3.2e-12 Ha |
+| **r10 `v100-ci-novv10`** (`52045925673`) | **`96b7c21c`** | **`b104d7d3`** | V100 (sm_70); upstream's `requirements.txt`, then libxc 0.9.0 (pyscf 2.14.0, cupy 13.4.1, cutensor 2.2.0) | **PASS G1–G6**: regression 58 passed + 1 skipped on both trees; 37/37 in 89 s, the slowest test 11.75 s |
 
-**r9 validates the series now proposed, `e299cf61396dd826e8f28e12b9f9206d18da99b0`**, on upstream
+**r10 validates the series now proposed, `96b7c21c0e67211f5dcf25a67b15091ecce99efa`**, on upstream
+master `b104d7d3520331da00bfe66427b4d21a8ddb6f75` (2026-12-24). The branch is
+`mixed-precision-xck-on-b104d7d`: r9's three commits rebased. The only conflicts were upstream
+#1115's `exx`/`enlc` bookkeeping on the lines of our hooks in `dft/rks.py` and `df/df_jk.py`; both
+sides were kept, and no line of ours changed. The C-PCM options on top (`3efd8dc5`) pass upstream's
+seven solvent test files, 118/118 on both trees, and their own 17
+(`g4psrc_r10_pro6000-cpcm-novv10.json`, run `52044708031`). The harness changed only its
+`BASE_SHA`. The speed re-measurement on this base is in `../relevance/`. The records are
+`g4psrc_r10_*.json`.
+
+### r9, on `c878f63`
+
+**r9 validated the series as then proposed, `e299cf61396dd826e8f28e12b9f9206d18da99b0`**, on upstream
 master `c878f6370b7f6f9118cf18a933133ae17271312c`. The branch is
 `mixed-precision-upstream-novv10-on-c878f63`, with three commits: XC + K, the AO cache, and the
 docstring + `FEATURES`. It is the r7 series rebased onto `c878f63`, without the VV10 component,
