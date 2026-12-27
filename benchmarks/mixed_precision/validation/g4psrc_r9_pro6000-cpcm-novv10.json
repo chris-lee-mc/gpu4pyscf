@@ -1,0 +1,247 @@
+{
+ "run_id": "49732002992-1-9704d35e",
+ "status": "PASS",
+ "fork": "chris-lee-mc/gpu4pyscf",
+ "sha": "42fcc013cbbbdbb63fee3d395e39d2a6da2a4222",
+ "base_sha": "c878f6370b7f6f9118cf18a933133ae17271312c",
+ "cuda_arch": "120-real",
+ "profile": "pro6000-cpcm-novv10",
+ "problems": [],
+ "gate_set": [
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6"
+ ],
+ "gates_skipped_by_profile": [
+  "G7",
+  "G8"
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 12.0",
+ "pytest_version": "pytest 9.2.0",
+ "nvcc": [
+  "Build cuda_12.8.r12.8/compiler.35583870_0"
+ ],
+ "git": {
+  "head": "42fcc013cbbbdbb63fee3d395e39d2a6da2a4222",
+  "base": "c878f6370b7f6f9118cf18a933133ae17271312c",
+  "base_is_ancestor": true,
+  "rc": [
+   0,
+   0,
+   0
+  ]
+ },
+ "changed": [
+  [
+   "M",
+   "FEATURES"
+  ],
+  [
+   "M",
+   "gpu4pyscf/df/df_jk.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/dft/rks.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/tests/test_mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/hf.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/soscf.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/solvent/_esp_cache.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/solvent/grad/pcm.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/solvent/pcm.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/solvent/smd.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/solvent/tests/test_pcm_cpcm_opt.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/tdscf/rhf.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/tdscf/uhf.py"
+  ]
+ ],
+ "profile_install": [],
+ "versions_expected": {
+  "pyscf": "2.14.0",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1"
+ },
+ "versions": {
+  "pyscf": "2.14.0",
+  "cupy-cuda12x": "14.1.1",
+  "scipy": "1.15.3",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1",
+  "cutensor-cu12": "ABSENT",
+  "numpy": "2.2.6"
+ },
+ "build_tools_missing": [],
+ "build": {
+  "configure_rc": 0,
+  "build_rc": 0,
+  "jobs": 201,
+  "wall_s": 71.8,
+  "libs": [
+   "gpu4pyscf/lib/libcupy_helper.so",
+   "gpu4pyscf/lib/libgdft.so",
+   "gpu4pyscf/lib/libgecp.so",
+   "gpu4pyscf/lib/libgint.so",
+   "gpu4pyscf/lib/libgvhf.so",
+   "gpu4pyscf/lib/libgvhf_md.so",
+   "gpu4pyscf/lib/libgvhf_rys.so",
+   "gpu4pyscf/lib/libmgrid_v3.so",
+   "gpu4pyscf/lib/libpbc.so",
+   "gpu4pyscf/lib/libsem.so",
+   "gpu4pyscf/lib/libsolvent.so"
+  ]
+ },
+ "generated_copied": [
+  "gpu4pyscf/_build_config.py"
+ ],
+ "wheel_removed": {
+  "rc": 0,
+  "after": "NONE",
+  "raw": "G4PSRC_WHEEL after NONE"
+ },
+ "smoke": {
+  "base": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/base/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/base/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/base/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  },
+  "branch": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/fork/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/fork/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  }
+ },
+ "regression_files": [
+  "gpu4pyscf/solvent/tests/test_pcm.py",
+  "gpu4pyscf/solvent/tests/test_pcm_grad.py",
+  "gpu4pyscf/solvent/tests/test_pcm_lowmem.py",
+  "gpu4pyscf/solvent/tests/test_smd.py",
+  "gpu4pyscf/solvent/tests/test_smd_grad.py",
+  "gpu4pyscf/solvent/tests/test_pcm_tdscf.py",
+  "gpu4pyscf/solvent/tests/test_pcm_hessian.py"
+ ],
+ "pytest": {
+  "regression_base": {
+   "rc": 0,
+   "wall_s": 304.2,
+   "counts": {
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0
+   },
+   "imported_from": "/tmp/g4psrc/base/gpu4pyscf/__init__.py",
+   "failed": {},
+   "tail": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "117 passed, 13 warnings, 8 subtests passed in 302.78s (0:05:02)"
+   ]
+  },
+  "regression_branch": {
+   "rc": 0,
+   "wall_s": 247.7,
+   "counts": {
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0
+   },
+   "imported_from": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "failed": {},
+   "tail": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "117 passed, 13 warnings, 8 subtests passed in 246.35s (0:04:06)"
+   ]
+  },
+  "new_tests": {
+   "rc": 0,
+   "wall_s": 21.8,
+   "counts": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+   },
+   "imported_from": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "failed": {},
+   "tail": [
+    "",
+    "(3 durations < 0.005s hidden.  Use -vv to show these durations.)",
+    "17 passed, 1 warning in 20.50s"
+   ],
+   "durations": [
+    "13.09s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_end_to_end_scf",
+    "3.29s setup    gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_cholesky_solvers_match_lu",
+    "2.25s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_cholesky_solvers_match_lu",
+    "0.43s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_cpcm_solve_against_lu_solve",
+    "0.27s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_refusals",
+    "0.17s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_fp32_ds_gradient",
+    "0.17s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_esp_cache_on_the_reference_density",
+    "0.14s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_symmetrize_skips_only_for_cpcm_category",
+    "0.11s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_skipped_transposed_solve_is_the_same_answer",
+    "0.11s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_esp_cache_matches_int1e_grids",
+    "0.11s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_esp_cache_over_budget_falls_back_and_records",
+    "0.10s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_fp32_cholesky_failure_falls_back",
+    "0.09s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_one_call_gradient_identity",
+    "0.05s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_refinement_on_a_cavity_like_diagonal_spread",
+    "0.04s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_refinement_fallback_when_not_converged",
+    "0.04s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_fp32_ds_kernel",
+    "0.03s call     gpu4pyscf__solvent__tests__test_pcm_cpcm_opt.py::KnownValues::test_esp_cache_bad_tier"
+   ]
+  }
+ },
+ "regressions": [],
+ "new_test_files": [
+  "gpu4pyscf/solvent/tests/test_pcm_cpcm_opt.py"
+ ],
+ "trio": {
+  "skipped_by_profile": "pro6000-cpcm-novv10"
+ }
+}
