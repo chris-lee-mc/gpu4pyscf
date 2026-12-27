@@ -379,7 +379,7 @@ class GlobalSwitch(unittest.TestCase):
         self.assertLessEqual(abs(mf1.cycles - mf0.cycles), 1)
         rec = mf1.mixed_precision_record
         self.assertTrue(rec['implicit'])
-        self.assertEqual(rec['policy'], repr(MixedPrecision(xc=True, k=True)))
+        self.assertEqual(rec['policy'], repr(MixedPrecision(xc=True, k=True, xc_switch_tol=3e-4)))
         self.assertIn('fp32', rec['xc'])
         self.assertIn('fp32', rec['k'])
         self.assertTrue(rec['fp64_tail'])
@@ -412,6 +412,19 @@ class GlobalSwitch(unittest.TestCase):
             self.assertEqual(mf1.cycles, mf0.cycles)
             self.assertIsNone(getattr(mf1, 'mixed_precision_record', None))
             self.assertIsNone(getattr(mf1, '_mixed_precision_state', None))
+
+    def test_switch_xc_threshold_follows_k(self):
+        # 3e-4 only when K is on (a DF global hybrid); 1e-3 otherwise
+        self.assertEqual(mp.XC_SWITCH_TOL_WITH_K, 3e-4)
+        with switch():
+            cases = {('b3lyp', True): (True, 3e-4), ('b3lyp', False): (False, 1e-3),
+                     ('pbe', True): (False, 1e-3), ('r2scan', True): (False, 1e-3)}
+            for (xc, df), (k, tol) in cases.items():
+                policy, why = mp.default_policy(make_mf(mol_w, xc, df=df))
+                self.assertIsNone(why)
+                self.assertEqual((policy.xc, policy.k, policy.xc_switch_tol,
+                                  policy.k_switch_tol, policy.ao_cache_fp64),
+                                 (True, k, tol, 1e-3, False), (xc, df))
 
     def test_switch_leaves_nlc_to_upstreams_vv10(self):
         with switch():

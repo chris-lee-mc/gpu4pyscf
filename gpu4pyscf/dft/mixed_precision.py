@@ -60,7 +60,8 @@ How it is enabled:
   to control one SCF object) lets supported kernels combine single and double
   precision. For an SCF this mode supports, it applies the default policy:
   ``MixedPrecision(xc=True, k=<global hybrid with density fitting>)`` at the
-  default thresholds, without the AO cache. Wherever the mode does not apply
+  default thresholds, except ``xc_switch_tol=3e-4`` when K is on, without the
+  AO cache. Wherever the mode does not apply
   (see below) the SCF runs in FP64, as it would with the switch off; other
   kernels behind the switch (the emulated VV10 kernel) are unaffected. The
   reason is logged at info level.
@@ -117,6 +118,11 @@ XC_PATH_STOCK = 'fp64-stock'
 # They are controller settings, not error bounds.
 XC_SWITCH_TOL = 1e-3
 K_SWITCH_TOL = 1e-3
+# The XC threshold the global switch applies when K is on (DF global hybrids).
+# The tighter threshold keeps XC in FP32 for more iterations at the same cycle
+# count: measured 1.11x faster than 1e-3 for B3LYP/def2-mTZVPP DF on an RTX PRO
+# 6000 (three molecules, 1.07-1.15x each).
+XC_SWITCH_TOL_WITH_K = 3e-4
 SWITCH_STALL = 2
 SWITCH_CALL_CAP = 30
 # Largest fraction of free device memory the AO cache may take. With XC
@@ -255,7 +261,9 @@ def default_policy(mf):
     k = (bool(mf._numint.libxc.is_hybrid_xc(mf.xc))
          and getattr(mf, 'with_df', None) is not None)
     # k is on only for a hybrid with density fitting, so it adds no refusal
-    return MixedPrecision(xc=True, k=k), None
+    if k:
+        return MixedPrecision(xc=True, k=True, xc_switch_tol=XC_SWITCH_TOL_WITH_K), None
+    return MixedPrecision(xc=True), None
 
 
 class _SCFState:
