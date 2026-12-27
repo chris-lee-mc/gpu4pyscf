@@ -1,0 +1,1505 @@
+{
+ "run_id": "52048478425-1-f264d4ad",
+ "status": "PASS",
+ "fork": "chris-lee-mc/gpu4pyscf",
+ "sha": "96b7c21c0e67211f5dcf25a67b15091ecce99efa",
+ "base_sha": "b104d7d3520331da00bfe66427b4d21a8ddb6f75",
+ "cuda_arch": "120-real",
+ "profile": "pro6000-relbench-novv10",
+ "problems": [],
+ "gate_set": [
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G10"
+ ],
+ "gates_skipped_by_profile": [
+  "G5",
+  "G6",
+  "G7",
+  "G8"
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 12.0",
+ "pytest_version": "pytest 9.2.0",
+ "nvcc": [
+  "Build cuda_12.8.r12.8/compiler.35583870_0"
+ ],
+ "git": {
+  "head": "96b7c21c0e67211f5dcf25a67b15091ecce99efa",
+  "base": "b104d7d3520331da00bfe66427b4d21a8ddb6f75",
+  "base_is_ancestor": true,
+  "rc": [
+   0,
+   0,
+   0
+  ]
+ },
+ "changed": [
+  [
+   "M",
+   "FEATURES"
+  ],
+  [
+   "M",
+   "gpu4pyscf/df/df_jk.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/dft/rks.py"
+  ],
+  [
+   "A",
+   "gpu4pyscf/dft/tests/test_mixed_precision.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/hf.py"
+  ],
+  [
+   "M",
+   "gpu4pyscf/scf/soscf.py"
+  ]
+ ],
+ "profile_install": [],
+ "versions_expected": {
+  "pyscf": "2.14.0",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1"
+ },
+ "versions": {
+  "pyscf": "2.14.0",
+  "cupy-cuda12x": "14.1.1",
+  "scipy": "1.15.3",
+  "gpu4pyscf-libxc-cuda12x": "0.8.1",
+  "cutensor-cu12": "ABSENT",
+  "numpy": "2.2.6"
+ },
+ "build_tools_missing": [],
+ "build": {
+  "configure_rc": 0,
+  "build_rc": 0,
+  "jobs": 213,
+  "wall_s": 39.5,
+  "libs": [
+   "gpu4pyscf/lib/libcupy_helper.so",
+   "gpu4pyscf/lib/libgdft.so",
+   "gpu4pyscf/lib/libgecp.so",
+   "gpu4pyscf/lib/libgint.so",
+   "gpu4pyscf/lib/libgvhf.so",
+   "gpu4pyscf/lib/libgvhf_md.so",
+   "gpu4pyscf/lib/libgvhf_rys.so",
+   "gpu4pyscf/lib/libmgrid_v3.so",
+   "gpu4pyscf/lib/libpbc.so",
+   "gpu4pyscf/lib/librys.so",
+   "gpu4pyscf/lib/libsem.so",
+   "gpu4pyscf/lib/libsolvent.so"
+  ]
+ },
+ "generated_copied": [
+  "gpu4pyscf/_build_config.py"
+ ],
+ "wheel_removed": {
+  "rc": 0,
+  "after": "NONE",
+  "raw": "G4PSRC_WHEEL after NONE"
+ },
+ "smoke": {
+  "base": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/base/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/base/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/base/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  },
+  "branch": {
+   "rc": 0,
+   "libxc": "/usr/local/lib/python3.10/dist-packages/gpu4pyscf/lib/deps/lib/libxc.so",
+   "package": "/tmp/g4psrc/fork/gpu4pyscf/__init__.py",
+   "cupy_helper": "/tmp/g4psrc/fork/gpu4pyscf/lib/libcupy_helper.so",
+   "contract_engine": "cupy",
+   "tail": [
+    "G4PSRC_SMOKE contract_engine cupy",
+    "/tmp/g4psrc/fork/gpu4pyscf/lib/cutensor.py:156: UserWarning: using cupy as the tensor contraction engine.",
+    "  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')"
+   ]
+  }
+ },
+ "relbench": {
+  "idle_power_w": 80.6,
+  "cells": [
+   {
+    "key": "paracetamol/r2scan",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 2.51255,
+      "S": 4.449450000000001
+     },
+     "ratio": {
+      "S/M": 1.770890131539671
+     },
+     "cold_s": {
+      "M": 4.1885,
+      "S": 4.4827
+     },
+     "cycles": {
+      "p0 M": 13,
+      "p0 S": 13,
+      "p1 M": 13,
+      "p1 S": 13,
+      "p2 M": 13,
+      "p2 S": 13
+     },
+     "dE_vs_S": {
+      "M": 6.821210263296962e-13
+     },
+     "nao": 269,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "key": "propranolol/r2scan",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 6.48375,
+      "S": 10.7619
+     },
+     "ratio": {
+      "S/M": 1.6598264893001737
+     },
+     "cold_s": {
+      "M": 7.1925,
+      "S": 10.7465
+     },
+     "cycles": {
+      "p0 M": 13,
+      "p0 S": 13,
+      "p1 M": 13,
+      "p1 S": 13,
+      "p2 M": 13,
+      "p2 S": 13
+     },
+     "dE_vs_S": {
+      "M": 4.547473508864641e-13
+     },
+     "nao": 481,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "key": "celecoxib/r2scan",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 8.64185,
+      "S": 15.08
+     },
+     "ratio": {
+      "S/M": 1.7449967310240284
+     },
+     "cold_s": {
+      "M": 9.8199,
+      "S": 15.0831
+     },
+     "cycles": {
+      "p0 M": 14,
+      "p0 S": 14,
+      "p1 M": 14,
+      "p1 S": 14,
+      "p2 M": 14,
+      "p2 S": 14
+     },
+     "dE_vs_S": {
+      "M": 1.3642420526593924e-12
+     },
+     "nao": 612,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "key": "paracetamol/b3lyp",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 1.12835,
+      "S": 1.93245
+     },
+     "ratio": {
+      "S/M": 1.7126334913812205
+     },
+     "cold_s": {
+      "M": 2.1568,
+      "S": 1.906
+     },
+     "cycles": {
+      "p0 M": 12,
+      "p0 S": 12,
+      "p1 M": 12,
+      "p1 S": 12,
+      "p2 M": 12,
+      "p2 S": 12
+     },
+     "dE_vs_S": {
+      "M": 4.547473508864641e-13
+     },
+     "nao": 269,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "key": "propranolol/b3lyp",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 3.5839499999999997,
+      "S": 6.2864
+     },
+     "ratio": {
+      "S/M": 1.7540423275994366
+     },
+     "cold_s": {
+      "M": 4.3688,
+      "S": 6.9501
+     },
+     "cycles": {
+      "p0 M": 12,
+      "p0 S": 12,
+      "p1 M": 12,
+      "p1 S": 12,
+      "p2 M": 12,
+      "p2 S": 12
+     },
+     "dE_vs_S": {
+      "M": 4.092726157978177e-12
+     },
+     "nao": 481,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "key": "celecoxib/b3lyp",
+    "problems": [],
+    "readings": {
+     "scf_s": {
+      "M": 6.7457,
+      "S": 12.396999999999998
+     },
+     "ratio": {
+      "S/M": 1.8377633158901223
+     },
+     "cold_s": {
+      "M": 7.6319,
+      "S": 12.4166
+     },
+     "cycles": {
+      "p0 M": 13,
+      "p0 S": 13,
+      "p1 M": 13,
+      "p1 S": 13,
+      "p2 M": 13,
+      "p2 S": 13
+     },
+     "dE_vs_S": {
+      "M": 7.73070496506989e-12
+     },
+     "nao": 612,
+     "vv10_kernel_calls": {
+      "M": [
+       0,
+       0
+      ],
+      "S": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "runs": {
+   "paracetamol/r2scan": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 4.1885,
+     "e": -515.381479937886,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 4.4827,
+     "e": -515.3814799378864,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 2.513,
+     "e": -515.381479937886,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 4.4499,
+     "e": -515.3814799378866,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 2.5121,
+     "e": -515.381479937886,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 4.449,
+     "e": -515.3814799378864,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ],
+   "propranolol/r2scan": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 7.1925,
+     "e": -827.3346047559612,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 8,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 10.7465,
+     "e": -827.3346047559608,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 6.475,
+     "e": -827.3346047559612,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 8,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 10.7598,
+     "e": -827.3346047559612,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 6.4925,
+     "e": -827.3346047559608,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 8,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 10.764,
+     "e": -827.3346047559612,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ],
+   "celecoxib/r2scan": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 9.8199,
+     "e": -1668.3950499430066,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 15.0831,
+     "e": -1668.3950499430075,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 8.6478,
+     "e": -1668.3950499430098,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 15.0718,
+     "e": -1668.3950499430098,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 8.6359,
+     "e": -1668.3950499430089,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=False, xc_switch_tol=0.001, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 0,
+      "k_full_rebuild_call": null,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 15.0882,
+     "e": -1668.3950499430102,
+     "cycles": 14,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "r2scan"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ],
+   "paracetamol/b3lyp": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 2.1568,
+     "e": -515.6676423604343,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 10,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 1.906,
+     "e": -515.6676423604348,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 1.1292,
+     "e": -515.6676423604339,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 10,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 1.9684,
+     "e": -515.6676423604343,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 1.1275,
+     "e": -515.6676423604343,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 10,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 1.8965,
+     "e": -515.6676423604346,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 385280,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 993,
+      "nao": 269,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ],
+   "propranolol/b3lyp": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 4.3688,
+     "e": -827.8170690319589,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 6.9501,
+     "e": -827.8170690319625,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 3.5873,
+     "e": -827.8170690319585,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 6.277,
+     "e": -827.8170690319621,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 3.5806,
+     "e": -827.8170690319585,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 9,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 6.2958,
+     "e": -827.8170690319625,
+     "cycles": 12,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 747520,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 1809,
+      "nao": 481,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ],
+   "celecoxib/b3lyp": [
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 7.6319,
+     "e": -1669.062623685355,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 11,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 0
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 12.4166,
+     "e": -1669.0626236853618,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 0
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 6.6893,
+     "e": -1669.0626236853545,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 11,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 1
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 12.3973,
+     "e": -1669.0626236853614,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 1
+    },
+    {
+     "arm": "M",
+     "policy_expected": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+     "wall_s": 6.8021,
+     "e": -1669.062623685354,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": false,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": {
+      "policy": "MixedPrecision(xc=True, k=True, xc_switch_tol=0.0003, k_switch_tol=0.001, ao_cache_fp64=True)",
+      "fp64_tail": true,
+      "n_xc_fp32": 11,
+      "n_k_fp32": 8,
+      "k_full_rebuild_call": 9,
+      "ao_cache_tier": "fp64+fp32",
+      "vv10": [],
+      "vv10_cert": null
+     },
+     "pair": 2
+    },
+    {
+     "arm": "S",
+     "policy_expected": null,
+     "wall_s": 12.3967,
+     "e": -1669.0626236853618,
+     "cycles": 13,
+     "converged": true,
+     "mp_none": true,
+     "vv10_mode": "FULL_DOUBLE",
+     "n_uwe_full": 0,
+     "n_uwe_emulated": 0,
+     "settings": {
+      "grid_level": 3,
+      "prune_none": true,
+      "ngrids": 812544,
+      "conv_tol": 1e-09,
+      "max_cycle": 60,
+      "basis": "def2-mtzvpp",
+      "auxbasis": "def2-tzvpp-jkfit",
+      "naux": 2271,
+      "nao": 612,
+      "xc": "b3lyp"
+     },
+     "rec": null,
+     "pair": 2
+    }
+   ]
+  },
+  "xcs": [
+   "r2scan",
+   "b3lyp"
+  ],
+  "contended": false,
+  "summary": {
+   "D1": "STILL RELEVANT",
+   "D2": "NOT MEASURED",
+   "geomean": {
+    "r2scan S/M": 1.7245785319922782,
+    "b3lyp S/M": 1.7673857946885094
+   },
+   "predictions": {
+    "r2scan S/M in (1.4, 1.9)": true,
+    "b3lyp S/M in (1.4, 2.0)": true
+   },
+   "model_miss": []
+  }
+ }
+}

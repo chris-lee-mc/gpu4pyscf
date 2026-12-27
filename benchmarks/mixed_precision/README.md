@@ -13,7 +13,22 @@ user runs it, on the RTX PRO 6000 (Workstation and Server), L40S, H100, A100 and
 1g.24gb instances, under pre-registered protocols. Its claims are in
 [`native/CLAIMS.md`](native/CLAIMS.md), and `python native/verify_native.py` reproduces them.
 
-## Status on upstream master `c878f63` (2026-12-16)
+## Status on upstream master `b104d7d` (2026-12-27)
+
+- **What is proposed now.** The same three commits, rebased onto `b104d7d`: fork branch
+  `mixed-precision-xck-on-b104d7d` @ `96b7c21`. The only conflicts were upstream #1115's
+  `exx`/`enlc` bookkeeping on the lines of our hooks; no line of ours changed.
+- **Upstream #1117** added a global `gpu4pyscf.__config__.mixed_precision` switch (default off),
+  copied onto `NumInt.mixed_precision`, which today selects #1109's emulated VV10. Our mode refuses
+  NLC functionals, so the two never act on one SCF. How our opt-in should relate to that switch is
+  an open question for the maintainers; the code here is unchanged by it.
+- **XC + K still pays on the new base**, unchanged: stock wall ÷ mixed wall 1.725 for r2SCAN and
+  1.767 for B3LYP (1.724 and 1.757 on `c878f63`). See `relevance/`.
+- **Validated on `b104d7d`** (r10, built from source, base against branch): RTX PRO 6000 with the
+  lock and with pyscf 2.8, V100 with upstream's CI pins, and the C-PCM options on top. All PASS.
+  See `validation/VALIDATION-g4psrc.md`.
+
+## Status on upstream master `c878f63` (2026-12-16), superseded by the section above
 
 - **What is proposed now.**
   - Three commits on `c878f63`: XC + K, the opt-in FP64 AO cache, and the docstring + `FEATURES`
@@ -183,7 +198,7 @@ wB97M-V / def2-mTZVPP, DF, nlcgrids at the library default). Whole-SCF e2e is th
 | `geometries/*.xyz` + `SHA256SUMS` | The 24 fixed input geometries (RDKit ETKDGv3 + MMFF, conformer 0; the recipe is in each file's comment line). |
 | `requirements.lock`, `ENVIRONMENT.md` | The exact Python pins, CUDA, driver, card, and numerical settings. |
 | `validation/` | GPU validation of this branch's implementation (correctness gate). |
-| `relevance/` | The pre-registered comparison on `c878f63`: our XC + K against stock, and our VV10 component against upstream #1109. It has the protocol, per-run data, the harness snapshot and `verify_relevance.py`. |
+| `relevance/` | The pre-registered comparison on `c878f63` (our XC + K against stock, and our VV10 component against upstream #1109), and r10's repeat of the XC + K reading on `b104d7d`. Protocol, per-run data, harness snapshots and `verify_relevance.py`. |
 | `stock_baseline.py` | Standalone script, no dependencies beyond GPU4PySCF, that runs the exact **stock** calculation every ratio is measured against. Use it to check the reference side on your own card. |
 
 ## Reading the numbers

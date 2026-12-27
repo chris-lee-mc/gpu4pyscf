@@ -1,4 +1,31 @@
-# Relevance on upstream master `c878f63`: XC + K against stock, and our VV10 against upstream #1109
+# Relevance on upstream master: XC + K against stock, and our VV10 against upstream #1109
+
+## r10: repeated on `b104d7d` (2026-12-27)
+
+Upstream moved 17 commits past `c878f63`. #1124 rewrote the Rys int3c2e kernels behind the stock
+DF build, and #1117 replaced #1109's per-SCF VV10 attribute with a global
+`__config__.mixed_precision` switch. So D1 was measured again on the new base, pre-registered (`PREREG-r10.md`, the port plan's r10 section), with the same molecules, settings, gates and decision rule.
+
+- Fork `96b7c21c` (the three-commit series, `mixed-precision-xck-on-b104d7d`) on `b104d7d`; run
+  `52048478425`; one RTX PRO 6000 Blackwell Workstation, built from source; idle board power
+  80.6 W (uncontended).
+- Arms `M` and `S` only, r2SCAN and B3LYP only. The wB97M-V arms needed our withdrawn VV10 policy;
+  D2 is not measured here. Upstream's switch was set off explicitly on every run and read back off
+  the object (`FULL_DOUBLE` on all 36); no VV10 kernel ran.
+
+| stock / ours (`S/M`) | paracetamol | propranolol | celecoxib | geomean | on `c878f63` |
+|---|---|---|---|---|---|
+| r2SCAN | 1.771 | 1.660 | 1.745 | **1.725** | 1.724 |
+| B3LYP | 1.713 | 1.754 | 1.838 | **1.767** | 1.757 |
+
+- **D1 = STILL RELEVANT** (min 1.725 ≥ 1.25). All 36 runs converged, |ΔE| vs stock ≤ 7.7e-12 Ha in
+  the same pair, cycles identical across arms.
+- Files: `relbench_b104d7d_pro6000.csv` (36 runs), `g4psrc_r10_pro6000-relbench-novv10.json` (the
+  pod record), `harness/g4psrc_relbench_r10.py` (the script as run: the functional set is a
+  parameter, and the VV10 mode is read back off upstream's new switch). `verify_relevance.py`
+  checks both datasets.
+
+## The original run on `c878f63` (2026-12-16)
 
 **Why this exists.** By December 2026, upstream had moved 105 commits past the base of the
 October validation (`9af748a`). Two of those changes bear on this proposal:
